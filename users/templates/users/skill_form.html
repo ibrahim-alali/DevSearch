@@ -1,0 +1,34 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+
+<main class="projectform">
+  <div class="projectform__container">
+    <header class="projectform__header">
+      <h1 class="projectform__title">Skill Form</h1>
+      <p class="projectform__subtitle">Add a skill to showcase on your profile</p>
+    </header>
+
+    <form class="projectform__form" method="POST" action="">
+      {% csrf_token %}
+
+      {% for field in form %}
+        <div class="projectform__field">
+          <label for="{{ field.id_for_label }}" class="projectform__label">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <div class="field-error">{{ field.errors|striptags }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <div class="projectform__actions">
+        <a class="account-btn" href="{% url 'account' %}">Back</a>
+        <button type="submit" class="projectform__btn">Save Skill</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+{% endblock %}

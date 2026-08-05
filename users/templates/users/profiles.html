@@ -1,0 +1,74 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<main class="profiles">
+  <div class="container">
+    <header class="profiles__header">
+      <h1 class="profiles__title">Developers</h1>
+      <p class="profiles__lead">Browse community developers and their skills</p>
+    </header>
+
+    <section class="profiles__controls">
+      <form class="profiles__search" method="get" action="">
+        <input name="q" class="profiles__search-input" type="search" placeholder="Search by name or skill" value="{{ request.GET.q|default:'' }}">
+        <button class="btn profiles__search-btn" type="submit">Search</button>
+      </form>
+    </section>
+
+    <section class="profiles__grid">
+      {% if profiles %}
+        {% for profile in profiles %}
+          <article class="profile-card">
+            <a class="profile-card__link" href="{% url 'user-profile' profile.id %}">
+              <div class="profile-card__media">
+                {% if profile.profile_image %}
+                  <img class="profile-card__img" src="{{ profile.profile_image.url }}" alt="{{ profile.name }}">
+                {% else %}
+                  <div class="profile-card__avatar-placeholder">{{ profile.name|slice:":1"|upper }}</div>
+                {% endif %}
+              </div>
+
+              <div class="profile-card__body">
+                <div class="profile-card__head">
+                  <h3 class="profile-card__name">{{ profile.name }}</h3>
+                  <span class="profile-card__role">{{ profile.short_intro|default:"Developer" }}</span>
+                </div>
+
+                <p class="profile-card__bio">{{ profile.bio|default:"No bio yet."|truncatechars:160 }}</p>
+
+                <div class="profile-card__footer">
+                  <div class="profile-card__skills">
+                    {% for skill in profile.skill_set.all|slice:"5" %}
+                      <span class="tag">{{ skill.name }}</span>
+                    {% endfor %}
+                  </div>
+                  <div class="profile-card__meta">
+                    <span class="projects-count">{{ profile.project_set.count }} projects</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </article>
+        {% endfor %}
+      {% else %}
+        <p class="profiles__empty">No developers to display.</p>
+      {% endif %}
+    </section>
+
+    {% if is_paginated %}
+      <nav class="pagination">
+        {% if page_obj.has_previous %}
+          <a class="pagination__link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">Previous</a>
+        {% endif %}
+        <span class="pagination__current">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+          <a class="pagination__link" href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">Next</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </div>
+</main>
+{% endblock content %}

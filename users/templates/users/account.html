@@ -1,0 +1,109 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+
+<main class="account-page">
+  <div class="container">
+
+    <!-- Header -->
+    <section class="account-header">
+      <div class="account-header__left">
+        {% if profile.profile_image %}
+          <img class="account-avatar" src="{{ profile.profile_image.url }}" alt="{{ profile.name }}">
+        {% else %}
+          <div class="account-avatar account-avatar--placeholder">
+            {{ profile.name|slice:":1"|upper }}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="account-header__right">
+        <div class="account-header__meta">
+          <h1 class="account-name">{{ profile.name }}</h1>
+          <p class="account-role">{{ profile.short_intro|default:"Developer" }}</p>
+          <p class="account-location">{{ profile.location|default:"—" }}</p>
+        </div>
+
+        <div class="account-header__actions">
+          <a class="btn account-btn" href="{% url 'user-profile' profile.id %}">View Public Profile</a>
+          <a class="btn account-btn account-btn--primary" href="{% url 'edit-account' %}">Edit Profile</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bio -->
+    <section class="account-bio">
+      <h2 class="section-title">About</h2>
+      <p class="bio-text">{{ profile.bio|default:"No bio yet."|linebreaksbr }}</p>
+    </section>
+
+    <!-- Skills -->
+    <section class="account-skills">
+      <div class="account-skills__head">
+        <h2 class="section-title">Skills</h2>
+        <a class="btn account-btn account-btn--primary" href="{% url 'create-skill' %}">Add Skill</a>
+      </div>
+
+      {% if Skills %}
+        <div class="account-skills__list">
+          {% for skill in Skills %}
+            <div class="account-skill">
+              <div class="account-skill__info">
+                <strong class="account-skill__name">{{ skill.name }}</strong>
+                {% if skill.description %}
+                  <p class="account-skill__desc">{{ skill.description }}</p>
+                {% endif %}
+              </div>
+              <div class="account-skill__actions">
+                <a class="account-skill__edit" href="{% url 'update-skill' skill.id %}">Edit</a>
+                <a class="account-skill__delete" href="{% url 'delete-skill' skill.id %}">Delete</a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="muted">No skills added yet.</p>
+      {% endif %}
+    </section>
+
+    <!-- Projects -->
+    <section class="account-projects">
+      <div class="account-projects__head">
+        <h2 class="section-title">Projects</h2>
+        <a class="btn account-btn account-btn--primary" href="{% url 'create-project' %}">Add Project</a>
+      </div>
+
+      {% if projects %}
+        <div class="account-projects__grid">
+          {% for project in projects %}
+            <article class="account-project-card">
+              <a class="account-project-card__link" href="{% url 'project' project.id %}">
+                <div class="account-project-card__thumb">
+                  {% if project.featured_image %}
+                    <img src="{{ project.featured_image.url }}" alt="{{ project.title }}">
+                  {% else %}
+                    <div class="account-project-card__thumb-placeholder">{{ project.title|slice:":1"|upper }}</div>
+                  {% endif %}
+                </div>
+                <div class="account-project-card__body">
+                  <h3 class="account-project-card__title">{{ project.title }}</h3>
+                  <span class="account-project-card__votes">{{ project.vote_ratio }}% • {{ project.vote_total }} vote{{ project.vote_total|pluralize }}</span>
+                </div>
+              </a>
+              <div class="account-project-card__actions">
+                <a class="account-skill__edit" href="{% url 'update-project' project.id %}">Edit</a>
+                <a class="account-skill__delete" href="{% url 'delete-project' project.id %}">Delete</a>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="muted">No projects added yet.</p>
+      {% endif %}
+    </section>
+
+  </div>
+</main>
+
+{% endblock %}

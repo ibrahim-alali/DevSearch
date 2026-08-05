@@ -1,0 +1,90 @@
+:root{
+    --bg:#f7f9fb;
+    --card:#ffffff;
+    --muted:#6b7280;
+    --accent-2:#0f172a;
+    --shadow: 0 6px 18px rgba(11,18,32,0.06);
+    --radius:10px;
+  }
+
+  .inbox, .message-page{ background:var(--bg); min-height:60vh; }
+
+  .inbox .container, .message-page .container{
+    max-width:800px;
+    margin:0 auto;
+    padding:24px;
+  }
+
+  .inbox__header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+  }
+
+  .inbox__title{ margin:0; font-size:24px; color:var(--accent-2); font-weight:800; }
+  .inbox__count{ color:var(--muted); font-size:14px; }
+
+  .inbox__list{ display:flex; flex-direction:column; gap:12px; }
+
+  .inbox__item{
+    display:block;
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:16px;
+    text-decoration:none;
+    border-left:3px solid transparent;
+  }
+
+  .inbox__item--unread{
+    border-left-color:#0f172a;
+    background:#fbfdff;
+  }
+
+  .inbox__item-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:6px;
+  }
+
+  .inbox__item-name{ color:var(--accent-2); font-size:15px; }
+  .inbox__item-date{ color:var(--muted); font-size:12px; }
+  .inbox__item-subject{ margin:0 0 4px; color:var(--accent-2); font-weight:600; font-size:14px; }
+  .inbox__item-preview{ margin:0; color:var(--muted); font-size:13px; }
+  .inbox__empty{ color:var(--muted); text-align:center; padding:40px 0; }
+
+  /* Message detail */
+  .message-back{
+    display:inline-block;
+    margin-bottom:16px;
+    color:var(--muted);
+    text-decoration:none;
+    font-size:14px;
+  }
+
+  .message-detail{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:24px;
+  }
+
+  .message-detail__head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  .message-detail__subject{ margin:0; font-size:20px; color:var(--accent-2); font-weight:700; }
+  .message-detail__date{ color:var(--muted); font-size:13px; }
+  .message-detail__from{ color:var(--muted); font-size:14px; margin:0 0 16px; }
+  .message-detail__body{ color:#374151; line-height:1.7; }
+
+  /* Contact form on public profile */
+  .profile-contact{ margin-top:24px; }
+  .profile-contact__form .projectform__field{ margin-bottom:14px; }

@@ -1,0 +1,28 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+
+<main class="message-page">
+  <div class="container">
+    <a class="message-back" href="{% url 'inbox' %}">← Back to Inbox</a>
+
+    <article class="message-detail">
+      <header class="message-detail__head">
+        <h1 class="message-detail__subject">{{ message.subject }}</h1>
+        <time class="message-detail__date">{{ message.created|date:"F j, Y" }}</time>
+      </header>
+
+      <p class="message-detail__from">
+        From: <strong>{{ message.name }}</strong>
+        {% if message.email %} — {{ message.email }}{% endif %}
+      </p>
+
+      <div class="message-detail__body">
+        {{ message.body|linebreaksbr }}
+      </div>
+    </article>
+  </div>
+</main>
+
+{% endblock %}

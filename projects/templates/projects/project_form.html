@@ -1,0 +1,78 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+
+<main class="projectform">
+  <div class="projectform__container">
+    <header class="projectform__header">
+      <h1 class="projectform__title">Project Form</h1>
+      <p class="projectform__subtitle">Fill in the details below to add your project</p>
+    </header>
+
+    <form class="projectform__form" action="" method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <!-- Title -->
+      <div class="projectform__field">
+        <label for="{{ form.title.id_for_label }}" class="projectform__label">Title</label>
+        {{ form.title }}
+      </div>
+
+      <!-- Description -->
+      <div class="projectform__field">
+        <label for="{{ form.description.id_for_label }}" class="projectform__label">Description</label>
+        {{ form.description }}
+      </div>
+
+      <!-- Featured Image as upload button -->
+      <div class="projectform__field">
+        <label class="projectform__label">Featured Image</label>
+        <div class="projectform__file">
+          {{ form.featured_image }}
+          <button type="button" class="projectform__file-btn" id="uploadBtn">Upload Image</button>
+          <span class="projectform__file-name" id="fileName">No file chosen</span>
+        </div>
+      </div>
+
+      <!-- Demo Link -->
+      <div class="projectform__field">
+        <label for="{{ form.demo_link.id_for_label }}" class="projectform__label">Demo Link</label>
+        {{ form.demo_link }}
+      </div>
+
+      <!-- Source Link -->
+      <div class="projectform__field">
+        <label for="{{ form.source_link.id_for_label }}" class="projectform__label">Source Link</label>
+        {{ form.source_link }}
+      </div>
+
+      <!-- Tags as dropdown multi-select buttons -->
+      <div class="projectform__field">
+        <label class="projectform__label">Tags</label>
+        <div class="projectform__dropdown" id="tagsDropdown">
+          <button type="button" class="projectform__dropdown-btn" id="tagsBtn">Select Tags</button>
+          <div class="projectform__dropdown-menu" id="tagsMenu" aria-hidden="true">
+            {% for checkbox in form.tags %}
+              <label class="projectform__dropdown-item">
+                {{ checkbox }}
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="projectform__selected" id="selectedTags">No tags selected</div>
+      </div>
+
+      <!-- Submit -->
+      <div class="projectform__actions">
+        <button type="submit" class="projectform__btn">Submit Project</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/projectform.js' %}"></script>
+{% endblock %}

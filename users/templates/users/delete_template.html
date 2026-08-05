@@ -1,0 +1,19 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+
+<main class="deleteform">
+  <div class="deleteform__card">
+    <h1 class="deleteform__title">Delete Confirmation</h1>
+    <p class="deleteform__text">Are you sure you want to delete "<strong>{{ object }}</strong>"?</p>
+
+    <form action="" method="POST" class="deleteform__actions">
+      {% csrf_token %}
+      <a class="deleteform__btn deleteform__btn--cancel" href="{% url 'account' %}">Cancel</a>
+      <button type="submit" class="deleteform__btn deleteform__btn--confirm">Confirm Delete</button>
+    </form>
+  </div>
+</main>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+
+<main class="inbox">
+  <div class="container">
+    <header class="inbox__header">
+      <h1 class="inbox__title">Inbox</h1>
+      <span class="inbox__count">{{ unreadCount }} unread message{{ unreadCount|pluralize }}</span>
+    </header>
+
+    <section class="inbox__list">
+      {% for message in messageRequests %}
+        <a class="inbox__item {% if not message.is_read %}inbox__item--unread{% endif %}" href="{% url 'message' message.id %}">
+          <div class="inbox__item-head">
+            <strong class="inbox__item-name">{{ message.name }}</strong>
+            <time class="inbox__item-date">{{ message.created|date:"F j, Y" }}</time>
+          </div>
+          <p class="inbox__item-subject">{{ message.subject }}</p>
+          <p class="inbox__item-preview">{{ message.body|truncatechars:120 }}</p>
+        </a>
+      {% empty %}
+        <p class="inbox__empty">No messages yet.</p>
+      {% endfor %}
+    </section>
+  </div>
+</main>
+
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<main class="singleproject">
+  <div class="singleproject__container">
+    <div class="singleproject__grid">
+
+      <!-- Left column: image -->
+      <aside class="singleproject__col singleproject__col--image">
+        <div class="singleproject__media">
+          <img class="singleproject__image" src="{{ project.featured_image.url }}" alt="{{ project.title }}">
+        </div>
+      </aside>
+
+      <!-- Right column: details -->
+      <section class="singleproject__col singleproject__col--details">
+        <header class="singleproject__header">
+          <h1 class="singleproject__title">{{ project.title }}</h1>
+          <div class="singleproject__meta">
+            <span class="singleproject__rating">
+              <strong class="singleproject__ratio">{{ project.vote_ratio }}%</strong>
+              <span class="singleproject__ratio-label">positive</span>
+            </span>
+            <span class="singleproject__votes">{{ project.vote_total }} vote{{ project.vote_total|pluralize:"s" }}</span>
+          </div>
+        </header>
+
+        <div class="singleproject__description">
+          <h2 class="singleproject__section-title">About the Project</h2>
+          <p class="singleproject__text">{{ project.description }}</p>
+        </div>
+
+        <div class="singleproject__tags">
+          <h3 class="singleproject__section-title">Tags</h3>
+          <div class="singleproject__taglist">
+            {% for tag in project.tags.all %}
+              <span class="singleproject__tag">{{ tag }}</span>
+            {% empty %}
+              <span class="singleproject__tag singleproject__tag--empty">No tags</span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="singleproject__links">
+          {% if project.source_link %}
+            <a class="singleproject__link" href="{{ project.source_link }}" target="_blank" rel="noopener">Source Code</a>
+          {% endif %}
+          {% if project.demo_link %}
+            <a class="singleproject__link" href="{{ project.demo_link }}" target="_blank" rel="noopener">Live Demo</a>
+          {% endif %}
+        </div>
+
+        <div class="singleproject__feedback">
+          <h3 class="singleproject__section-title">Feedback</h3>
+
+          {% if request.user.is_authenticated %}
+            {% if already_reviewed %}
+              <p class="singleproject__no-reviews">You have already reviewed this project.</p>
+            {% else %}
+              <form class="singleproject__form" action="" method="POST">
+                {% csrf_token %}
+                <label class="singleproject__label">{{ form.value.label }}</label>
+                <div class="singleproject__vote-options">
+                  {{ form.value }}
+                </div>
+                <label class="singleproject__label" for="{{ form.body.id_for_label }}">{{ form.body.label }}</label>
+                {{ form.body }}
+                <div class="singleproject__form-actions">
+                  <button type="submit" class="singleproject__btn">Submit</button>
+                </div>
+              </form>
+            {% endif %}
+          {% else %}
+            <p class="singleproject__no-reviews"><a href="{% url 'login' %}">Log in</a> to leave a review.</p>
+          {% endif %}
+
+          <div class="singleproject__reviews">
+            {% for review in project.review_set.all %}
+              <div class="singleproject__review">
+                <div class="singleproject__review-head">
+                  <span class="singleproject__review-value">{{ review.owner.name|default:"Anonymous" }} — {{ review.value }}</span>
+                  <time class="singleproject__review-date">{{ review.created|date:"F j, Y" }}</time>
+                </div>
+                <p class="singleproject__review-body">{{ review.body }}</p>
+              </div>
+            {% empty %}
+              <p class="singleproject__no-reviews">No reviews yet.</p>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+{% endblock content %}

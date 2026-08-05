@@ -1,0 +1,170 @@
+.projectform__container {
+    max-width: 760px;
+    margin: 40px auto;
+    padding: 22px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  
+  .projectform__header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .projectform__title {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+    color: #0f172a;
+  }
+  
+  .projectform__subtitle {
+    margin: 6px 0 0;
+    color: #6b7280;
+    font-size: 14px;
+  }
+  
+  /* Fields */
+  .projectform__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .projectform__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .projectform__label {
+    font-weight: 600;
+    color: #374151;
+    font-size: 14px;
+  }
+  
+  /* Default form widgets (rendered by Django) */
+  .projectform__field input[type="text"],
+  .projectform__field input[type="url"],
+  .projectform__field textarea,
+  .projectform__field select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e6e9ee;
+    border-radius: 8px;
+    background: #fbfdff;
+    color: #0f172a;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+  
+  /* File upload button */
+  .projectform__file {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .projectform__file input[type="file"] {
+    display: none;
+  }
+  
+  .projectform__file-btn {
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #0f172a;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  
+  .projectform__file-name {
+    color: #6b7280;
+    font-size: 13px;
+  }
+  
+  /* Tags dropdown */
+  .projectform__dropdown {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .projectform__dropdown-btn {
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #111827;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  
+  .projectform__dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    background: #fff;
+    border: 1px solid #e6e9ee;
+    border-radius: 8px;
+    padding: 8px;
+    min-width: 220px;
+    box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+    z-index: 30;
+  }
+  
+  .projectform__dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #0f172a;
+  }
+  
+  .projectform__dropdown-item input[type="checkbox"] {
+    transform: scale(1.05);
+  }
+  
+  /* When dropdown active (JS toggles .active on .projectform__dropdown) */
+  .projectform__dropdown.active .projectform__dropdown-menu {
+    display: block;
+  }
+  
+  /* Selected tags display */
+  .projectform__selected {
+    margin-top: 8px;
+    color: #374151;
+    font-size: 13px;
+  }
+  
+  /* Actions */
+  .projectform__actions {
+    text-align: center;
+    margin-top: 6px;
+  }
+  
+  .projectform__btn {
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: #0f172a;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  
+  /* Responsive */
+  @media (max-width: 720px) {
+    .projectform__container {
+      margin: 20px;
+      padding: 16px;
+    }
+    .projectform__dropdown-menu {
+      min-width: 180px;
+    }
+  }

@@ -1,0 +1,200 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<main class="profile-page">
+  <div class="container">
+
+    <!-- Header -->
+    <section class="profile-header">
+      <div class="profile-header__left">
+        {% if profile.profile_image %}
+          <img class="profile-avatar" src="{{ profile.profile_image.url }}" alt="{{ profile.name }}">
+        {% else %}
+          <div class="profile-avatar profile-avatar--placeholder">
+            {{ profile.name|slice:":1"|upper }}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="profile-header__right">
+        <div class="profile-header__meta">
+          <h1 class="profile-name">{{ profile.name }}</h1>
+          <p class="profile-role">{{ profile.short_intro|default:"Developer" }}</p>
+          <p class="profile-location">{{ profile.location|default:"—" }}</p>
+        </div>
+
+        <div class="profile-socials">
+          {% if profile.social_github %}
+            <a class="social-link" href="{{ profile.social_github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          {% endif %}
+          {% if profile.social_twitter %}
+            <a class="social-link" href="{{ profile.social_twitter }}" target="_blank" rel="noopener noreferrer">Twitter</a>
+          {% endif %}
+          {% if profile.social_linkedin %}
+            <a class="social-link" href="{{ profile.social_linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          {% endif %}
+          {% if profile.social_youtube %}
+            <a class="social-link" href="{{ profile.social_youtube }}" target="_blank" rel="noopener noreferrer">YouTube</a>
+          {% endif %}
+          {% if profile.social_website %}
+            <a class="social-link" href="{{ profile.social_website }}" target="_blank" rel="noopener noreferrer">Website</a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="profile-bio">
+      <h2 class="section-title">About</h2>
+      <p class="bio-text">{{ profile.bio|linebreaksbr }}</p>
+    </section>
+
+    <!-- Contact -->
+    <section class="profile-contact">
+      <h2 class="section-title">Send a Message</h2>
+      {% if request.user.is_authenticated %}
+        <form class="profile-contact__form" method="POST" action="">
+          {% csrf_token %}
+          <div class="projectform__field">
+            <label for="{{ form.subject.id_for_label }}" class="projectform__label">{{ form.subject.label }}</label>
+            {{ form.subject }}
+          </div>
+          <div class="projectform__field">
+            <label for="{{ form.body.id_for_label }}" class="projectform__label">{{ form.body.label }}</label>
+            {{ form.body }}
+          </div>
+          <button type="submit" class="singleproject__btn">Send Message</button>
+        </form>
+      {% else %}
+        <p class="muted"><a href="{% url 'login' %}">Log in</a> to send a message to this developer.</p>
+      {% endif %}
+    </section>
+
+    <!-- Skills -->
+    <section class="profile-skills">
+      <div class="skills-left">
+        <h2 class="section-title">Top Skills</h2>
+        {% if topSkills %}
+          <ul class="skills-list">
+            {% for skill in topSkills %}
+              <li class="skill-item">
+                <strong class="skill-name">{{ skill.name }}</strong>
+                {% if skill.description %}
+                  <p class="skill-desc">{{ skill.description }}</p>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="muted">No top skills listed.</p>
+        {% endif %}
+      </div>
+
+      <div class="skills-right">
+        <h2 class="section-title">Other Skills</h2>
+        {% if otherSkills %}
+          <div class="tags">
+            {% for skill in otherSkills %}
+              <span class="tag">{{ skill.name }}</span>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="muted">No other skills.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="profile-projects">
+      <h2 class="section-title">Projects</h2>
+
+      {# إذا تم تمرير projects في الـ context استخدمها، وإلا استخدم مشاريع البروفايل مباشرة #}
+      {% if projects %}
+        {% if projects %}
+          <div class="projects-grid">
+            {% for project in projects %}
+              <article class="project-card">
+                <a class="project-link" href="{% url 'project:project' project.id %}">
+                  <div class="project-thumb">
+                    {% if project.featured_image %}
+                      <img src="{{ project.featured_image.url }}" alt="{{ project.title }}">
+                    {% else %}
+                      <div class="project-thumb--placeholder">{{ project.title|slice:":1"|upper }}</div>
+                    {% endif %}
+                  </div>
+
+                  <div class="project-body">
+                    <h3 class="project-title">{{ project.title }}</h3>
+                    <p class="project-owner">
+                      {% if project.owner and project.owner.id %}
+                        <a href="{% url 'users:user-profile' project.owner.id %}">by {{ project.owner.name }}</a>
+                      {% else %}
+                        by Unknown
+                      {% endif %}
+                    </p>
+
+                    <div class="project-meta">
+                      <span class="votes">{{ project.vote_ratio }}% • {{ project.vote_total }} vote{{ project.vote_total|pluralize }}</span>
+                      <div class="project-tags">
+                        {% for tag in project.tags.all %}
+                          <span class="project-tag">{{ tag.name }}</span>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="muted">No projects yet.</p>
+        {% endif %}
+      {% else %}
+        {% if profile.project_set.all %}
+          <div class="projects-grid">
+            {% for project in profile.project_set.all %}
+              <article class="project-card">
+                <a class="project-link" href="{% url 'project' project.id %}">
+                  <div class="project-thumb">
+                    {% if project.featured_image %}
+                      <img src="{{ project.featured_image.url }}" alt="{{ project.title }}">
+                    {% else %}
+                      <div class="project-thumb--placeholder">{{ project.title|slice:":1"|upper }}</div>
+                    {% endif %}
+                  </div>
+
+                  <div class="project-body">
+                    <h3 class="project-title">{{ project.title }}</h3>
+                    <p class="bio-text">
+                      {% if project.owner and project.owner.id %}
+                        <a href="{% url 'user-profile' project.owner.id %}">by {{ project.owner.name }}</a>
+                      {% else %}
+                        by Unknown
+                      {% endif %}
+                    </p>
+
+                    <div class="project-meta">
+                      <span class="votes">{{ project.vote_ratio }}% • {{ project.vote_total }} vote{{ project.vote_total|pluralize }}</span>
+                      <div class="project-tags">
+                        {% for tag in project.tags.all %}
+                          <span class="project-tag">{{ tag.name }}</span>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="muted">No projects yet.</p>
+        {% endif %}
+      {% endif %}
+    </section>
+
+  </div>
+</main>
+{% endblock content %}

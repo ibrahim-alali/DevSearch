@@ -1,0 +1,112 @@
+{# templates/users/auth.html #}
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+
+<main class="auth-page">
+  <div class="auth-container">
+    <!-- Brand column -->
+    <div class="auth-brand">
+      <img src="{% static 'images/img.png' %}" alt="Logo" class="auth-logo auth-logo--large">
+      <h1 class="auth-title">DevSearch</h1>
+      <p class="auth-subtitle">Developer directory — showcase your work</p>
+    </div>
+
+    <!-- Form card -->
+    <div class="auth-card">
+      {% if page == 'register' %}
+        <h2 class="card-heading">Create an account</h2>
+        <p class="card-lead">Join the community — share projects and get feedback.</p>
+
+        <form method="POST" action="{% url 'register' %}" class="auth-form" novalidate>
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+
+          {% for field in form %}
+            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            <div class="form-row">
+              {{ field }}
+              {% if field.errors %}
+                <div class="field-error">{{ field.errors|striptags }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+
+          <button type="submit" class="btn btn-primary">Create account</button>
+
+          <div class="form-footer">
+            <span>Already have an account?</span>
+            <a class="link-muted" href="{% url 'login' %}">Sign in</a>
+          </div>
+        </form>
+
+      {% else %}
+        <h2 class="card-heading">Welcome back</h2>
+        <p class="card-lead">Sign in to manage your projects and profile.</p>
+
+        <form action="{% url 'login' %}" method="POST" class="login-form" novalidate>
+
+          {% csrf_token %}
+
+          <label class="ui-label" for="id_username">Username</label>
+          <div class="input-wrap">
+            <input id="id_username" name="username" type="text" class="input-field" placeholder="username" required>
+          </div>
+
+          <label class="ui-label" for="id_password">Password</label>
+          <div class="input-wrap input-wrap--password">
+            <input id="id_password" name="password" type="password" class="input-field" placeholder="enter password" required>
+            <button type="button" class="input-toggle" aria-label="Toggle password visibility" onclick="togglePassword()">Show</button>
+          </div>
+
+          <div class="form-tools">
+            <label class="ui-checkbox">
+              <input type="checkbox" name="remember" />
+              <span>Remember me</span>
+            </label>
+            <a class="ui-link" href="#">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="login-btn login-btn-primary">Sign in</button>
+
+          <div class="form-footer">
+            <span>Don't have an account?</span>
+            <a class="link-muted" href="{% url 'register' %}">Create one</a>
+          </div>
+        </form>
+
+      {% endif %}
+    </div>
+
+    <footer class="auth-footer">
+      <p>جميع الحقوق محفوظة © {{ now.year }}</p>
+    </footer>
+  </div>
+</main>
+
+<script>
+  // Toggle password visibility and update button text
+  function togglePassword() {
+    const p = document.getElementById('id_password');
+    if (!p) return;
+    p.type = p.type === 'password' ? 'text' : 'password';
+    const btn = document.querySelector('.btn-toggle');
+    if (btn) btn.textContent = p.type === 'password' ? 'Show' : 'Hide';
+  }
+
+  // Ensure Django-rendered form fields get the form-input class and full-width behavior
+  (function addInputClasses() {
+    const forms = document.querySelectorAll('.auth-form');
+    forms.forEach(form => {
+      const inputs = form.querySelectorAll('input, textarea, select');
+      inputs.forEach(inp => {
+        // skip CSRF and submit buttons
+        if (inp.type === 'hidden' || inp.type === 'submit' || inp.classList.contains('btn')) return;
+        // add class if not present
+        if (!inp.classList.contains('form-input')) inp.classList.add('form-input');
+      });
+    });
+  })();
+</script>
+{% endblock content %}
